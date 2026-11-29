@@ -1,4 +1,4 @@
-const BOT_VERSION = "1.2.4-Beta1";
+const BOT_VERSION = "1.2.4-Beta2";
 
 async function checkForUpdates() {
   try {
