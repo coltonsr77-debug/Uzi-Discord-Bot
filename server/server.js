@@ -60,7 +60,7 @@ const server = http.createServer((req, res) => {
         secretTokens.add(token);
         res.writeHead(200, {
           "Content-Type": "application/json",
-          "Set-Cookie": `secretToken=${token}; HttpOnly; SameSite=Strict; Path=/`
+          "Set-Cookie": `secretToken=${token}; HttpOnly; Secure; SameSite=Strict; Path=/`
         });
         res.end(JSON.stringify({ success: true }));
       } catch (err) {
