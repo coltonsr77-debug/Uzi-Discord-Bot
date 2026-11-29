@@ -24,11 +24,11 @@ jobs:
       - name: Create ZIP archive
         run: |
           mkdir -p artifacts
-          zip -r artifacts/server-v1.2.4-Beta1.zip "server/"
+          zip -r artifacts/server-v1.2.4-Beta2.zip "server/"
 
       # Step 3: Upload ZIP as workflow artifact
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v7
         with:
-          name: server-v1.2.4-Beta1
-          path: artifacts/server-v1.2.4-Beta1.zip
+          name: server-v1.2.4-Beta2
+          path: artifacts/server-v1.2.4-Beta2.zip
