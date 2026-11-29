@@ -10,6 +10,9 @@ const {
 } = require("discord.js");
 const fetch = require("node-fetch");
 const { askUzi } = require("./uziAI");
+const { update } = require("./extras/updater");
+
+update();
 
 const DISCORD_TOKEN = process.env.DISCORD_TOKEN;
 const CLIENT_ID = process.env.CLIENT_ID;
