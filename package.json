@@ -1,6 +1,6 @@
 {
   "name": "uzi-doorman-bot",
-  "version": "1.2.4-Beta1",
+  "version": "1.2.4-Beta2",
   "description": "A Discord bot that uses Google Gemini AI to roleplay as Uzi Doorman.",
   "main": "index.js",
   "scripts": {
