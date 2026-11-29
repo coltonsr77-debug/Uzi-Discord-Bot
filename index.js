@@ -12,14 +12,17 @@ const fetch = require("node-fetch");
 const { askUzi } = require("./uziAI");
 const { update } = require("./extras/updater");
 
-update();
-
 const DISCORD_TOKEN = process.env.DISCORD_TOKEN;
 const CLIENT_ID = process.env.CLIENT_ID;
 
 if (!DISCORD_TOKEN || !CLIENT_ID) {
   throw new Error("Missing DISCORD_TOKEN and/or CLIENT_ID in the .env");
 } // just in case if there`s no token in the .env file
+
+async function startBot() {
+  await update();
+  client.login(DISCORD_TOKEN);
+}
 
 // Create client with message content intents for mentions.
 const client = new Client({
@@ -160,4 +163,4 @@ client.on(Events.MessageCreate, async message => {
 });
 
 // Login
-client.login(DISCORD_TOKEN);
+startBot();
