@@ -48,25 +48,25 @@
   <div class="card">
     <h1>Uzi Bot Dashboard</h1>
     <p class="version">Dashboard Version: 1.2.4-Beta1</p>
-    <p>Last Updated: 11/22/2026</p>
-    <h3>Bot Version: <span id="version">1.2.3</span></h3>
+    <p>Last Updated: 11/28/2026</p>
+    <h3>Bot Version: <span id="version">1.2.4-Beta1</span></h3>
     <h3><a href="secret.html">Secret Logs</a></h3>
   </div>
 
   <div class="footer">
     © 2026 coltonsr77 | Dashboard
   </div>
-    <!-- Load update data -->
-  <script src="updates.js"></script>
-
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
-     if (typeof botUpdate === "undefined") {
-      document.getElementById("version").textContent = "Error: updates.js not loaded";
-       return;
-    }
-
-     document.getElementById("version").textContent = botUpdate.version;
-    </script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const response = await fetch("/api/status");
+        if (!response.ok) throw new Error("Could not load status");
+        const data = await response.json();
+        document.getElementById("version").textContent = data.botVersion;
+      } catch (error) {
+        document.getElementById("version").textContent = "Unavailable";
+      }
+    });
+  </script>
 </body>
 </html>

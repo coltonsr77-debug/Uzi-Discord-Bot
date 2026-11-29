@@ -1,4 +1,4 @@
-const BOT_VERSION = "1.2.3"; // change when you release
+const BOT_VERSION = "1.2.4-Beta1";
 
 async function checkForUpdates() {
   try {
